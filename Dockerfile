@@ -10,6 +10,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY ingest.py server.py Shailesh_Kumar_Singh_Resume.pdf ./
 
 # build the knowledge base at image build time
+ENV CHROMA_PATH=/app/chroma_db
 RUN python ingest.py
 
 # HF Spaces requires port 7860

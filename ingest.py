@@ -18,7 +18,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-RESUME_PATH = os.path.join(os.path.dirname(__file__), "Shailesh_Kumar_Singh_Resume.pdf")
+RESUME_URL = "https://shailesh-kumar-singh.pages.dev/Shailesh_Kumar_Singh_Resume.pdf"
+RESUME_PATH = "/tmp/resume.pdf"
 GITHUB_USERNAME = os.getenv("GITHUB_USERNAME", "Shailesh-Kumar-Singh")
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
 CHROMA_PATH = "./chroma_db"
@@ -29,6 +30,13 @@ CHROMA_PATH = "./chroma_db"
 # It converts text into a list of numbers (a "vector") that
 # captures the meaning of the text. Similar texts get similar vectors.
 # ------------------------------------------------------------
+# download resume if not already present
+if not os.path.exists(RESUME_PATH):
+    print("Downloading resume PDF...")
+    r = requests.get(RESUME_URL, timeout=30)
+    with open(RESUME_PATH, "wb") as f:
+        f.write(r.content)
+
 print("Loading embedding model...")
 embedder = SentenceTransformer("all-MiniLM-L6-v2")  # small, fast, good quality
 
