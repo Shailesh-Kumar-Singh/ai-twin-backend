@@ -7,7 +7,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # copy source
-COPY ingest.py server.py Shailesh_Kumar_Singh_Resume.pdf ./
+COPY ingest.py server.py ./
 
 # build the knowledge base at image build time
 ENV CHROMA_PATH=/app/chroma_db
