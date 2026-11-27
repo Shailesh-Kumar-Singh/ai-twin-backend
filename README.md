@@ -3,8 +3,8 @@ title: Shaikumm Website
 emoji: ⚡
 colorFrom: blue
 colorTo: red
-sdk: static
+sdk: docker
 pinned: false
 ---
 
-Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
+AI twin backend for shailesh-kumar-singh.pages.dev
