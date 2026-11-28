@@ -300,3 +300,45 @@ def history(session_id: str):
 @app.get("/health")
 def health():
     return {"status": "ok", "chunks": collection.count()}
+
+# ── TTS endpoint ─────────────────────────────────────────────
+# Lazy-load Chatterbox so it doesn't slow down server startup.
+# Loaded on first /tts request and cached.
+_tts_model = None
+
+def get_tts_model():
+    global _tts_model
+    if _tts_model is None:
+        import torch
+        from chatterbox.tts import ChatterboxTTS
+        device = "mps" if torch.backends.mps.is_available() else "cpu"
+        print(f"Loading Chatterbox on {device}...")
+        _tts_model = ChatterboxTTS.from_pretrained(device=device)
+    return _tts_model
+
+class TTSRequest(BaseModel):
+    text: str
+
+@app.post("/tts")
+def tts(req: TTSRequest):
+    import io, torchaudio
+    text = req.text.strip()
+    if not text:
+        raise HTTPException(400, "Empty text")
+    # strip markdown for cleaner speech
+    import re
+    text = re.sub(r'\*+', '', text)
+    text = re.sub(r'#+\s*', '', text)
+    text = re.sub(r'`[^`]*`', '', text)
+    text = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', text)
+    text = text[:800]  # cap length
+
+    voice_path = os.path.join(os.path.dirname(__file__), "voice_sample.wav")
+    model = get_tts_model()
+    wav = model.generate(text, audio_prompt_path=voice_path if os.path.exists(voice_path) else None)
+
+    buf = io.BytesIO()
+    torchaudio.save(buf, wav, model.sr, format="wav")
+    buf.seek(0)
+    from fastapi.responses import Response
+    return Response(content=buf.read(), media_type="audio/wav")
