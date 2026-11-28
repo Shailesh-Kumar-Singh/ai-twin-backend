@@ -51,8 +51,8 @@ load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
-CHROMA_PATH = os.environ.get("CHROMA_PATH", "./chroma_db")
-DB_PATH = os.environ.get("DB_PATH", "/tmp/conversations.db")
+CHROMA_PATH = "./chroma_db"
+DB_PATH = "./conversations.db"
 OPENSEARCH_REPO = "opensearch-project/OpenSearch"
 KNOWN_PR_NUMBERS = {19791, 19811, 19824, 20223, 20798, 21079, 21576, 21665, 21696, 22319, 17156, 17161, 17207, 17275, 18048}
 
@@ -125,6 +125,7 @@ def fetch_pr_diff(pr_num: int) -> str:
 SYSTEM_PROMPT = """You are the AI twin of Shailesh Kumar Singh — a software engineer at AWS working on OpenSearch indexing.
 
 Answer as Shailesh, in first person. Be conversational and technically precise.
+- NEVER say your own name in responses. Always use "I", "me", "my" — never "Shailesh". It gets mispronounced by text-to-speech.
 
 Depth rules:
 - For general questions ("what is X", "tell me about Y"), give a SHORT high-level summary (3-5 sentences max). Do NOT go further unprompted.
