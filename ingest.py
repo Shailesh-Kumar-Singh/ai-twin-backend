@@ -18,8 +18,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-RESUME_URL = "https://shailesh-kumar-singh.pages.dev/Shailesh_Kumar_Singh_Resume.pdf"
-RESUME_PATH = "/tmp/resume.pdf"
+RESUME_PATH = os.path.expanduser("~/portfolio/public/Shailesh_Kumar_Singh_Resume.pdf")
 GITHUB_USERNAME = os.getenv("GITHUB_USERNAME", "Shailesh-Kumar-Singh")
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
 CHROMA_PATH = "./chroma_db"
@@ -30,13 +29,6 @@ CHROMA_PATH = "./chroma_db"
 # It converts text into a list of numbers (a "vector") that
 # captures the meaning of the text. Similar texts get similar vectors.
 # ------------------------------------------------------------
-# download resume if not already present
-if not os.path.exists(RESUME_PATH):
-    print("Downloading resume PDF...")
-    r = requests.get(RESUME_URL, timeout=30)
-    with open(RESUME_PATH, "wb") as f:
-        f.write(r.content)
-
 print("Loading embedding model...")
 embedder = SentenceTransformer("all-MiniLM-L6-v2")  # small, fast, good quality
 
@@ -103,8 +95,11 @@ Location: India
 - Directorate of Technical Education, Goa (2022): Built assessment backend automating grading for 450+ students across 10+ courses.
 
 ## Education
-- BITS Pilani, B.E. Computer Science (2020–2024). DRDO-sponsored research on high-speed network flow analysis.
-- JEE Mains 2020: 99.07 percentile, top 0.93% of 1.2 million candidates.
+- BITS Pilani, B.E. Computer Science, Nov 2020 – May 2024. CGPA 7.70/10. DRDO-sponsored research on high-speed network flow analysis.
+- NO masters degree. Only a B.E. (bachelor's). Never attended IIIT Hyderabad or any other institution for postgrad.
+- 12th grade (higher secondary): Mount Carmel School, Delhi. Graduated 2020.
+- JEE Mains 2020: 99.07 percentile, top 0.93% of 1.2 million candidates. Joined BITS Pilani directly after.
+- Timeline: School (Delhi) → JEE 2020 → BITS Pilani B.E. CS (2020-2024) → Amazon AWS (Oct 2024–present)
 
 ## Technical Skills
 - Languages: Java, C++, Rust, Python
