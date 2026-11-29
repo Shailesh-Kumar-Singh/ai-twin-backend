@@ -18,7 +18,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-RESUME_PATH = os.path.expanduser("~/portfolio/public/Shailesh_Kumar_Singh_Resume.pdf")
+RESUME_URL = "https://shailesh-kumar-singh.pages.dev/Shailesh_Kumar_Singh_Resume.pdf"
+RESUME_PATH = "/tmp/resume.pdf"
 GITHUB_USERNAME = os.getenv("GITHUB_USERNAME", "Shailesh-Kumar-Singh")
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
 CHROMA_PATH = "./chroma_db"
@@ -63,6 +64,13 @@ def chunk_text(text: str, size: int = 500, overlap: int = 100) -> list[str]:
         start += size - overlap
     return [c for c in chunks if len(c) > 50]
 
+
+# download resume from live site if not present
+if not os.path.exists(RESUME_PATH):
+    print("Downloading resume PDF...")
+    r = requests.get(RESUME_URL, timeout=30)
+    with open(RESUME_PATH, "wb") as f:
+        f.write(r.content)
 
 print("Reading resume PDF...")
 reader = PdfReader(RESUME_PATH)
