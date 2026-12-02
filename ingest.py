@@ -87,7 +87,7 @@ print(f"  → {len([c for c in chunks if c[1]['source'] == 'resume'])} chunks fr
 # ------------------------------------------------------------
 PORTFOLIO_FACTS = """
 Name: Shailesh Kumar Singh
-Role: Software Development Engineer at Amazon Web Services (AWS), OpenSearch team
+Role: SDE 2 (Software Development Engineer 2) 2 (SDE 2) at Amazon Web Services (AWS), OpenSearch team
 Location: India
 
 ## Current Work at AWS OpenSearch (Oct 2024 – Present)
